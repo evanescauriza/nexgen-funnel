@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Domestic Battery Materials Sourcing Report | NexGen Materials</title>
+<meta name="description" content="Free report: LFP, Graphite, and SiC supply chain gaps for U.S. manufacturers. Data on China dependency, IRA funding, and the domestic sourcing landscape.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Open+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --steel:#2E6894;
+  --steel-dark:#1E4F73;
+  --steel-light:rgba(46,104,148,0.08);
+  --navy:#0F2A3D;
+  --dark:#161616;
+  --black:#000;
+  --white:#fff;
+  --off-white:#F4F6F8;
+  --text:#D8DEE4;
+  --text-muted:#8A9BAD;
+  --green:#2ECC71;
+  --green-dark:#27AE60;
+  --red:#E74C3C;
+  --border:rgba(255,255,255,0.1);
+}
+html{scroll-behavior:smooth}
+body{font-family:'Open Sans',sans-serif;background:var(--dark);color:var(--white);line-height:1.6;-webkit-font-smoothing:antialiased}
+.container{max-width:1100px;margin:0 auto;padding:0 24px}
+h1,h2,h3,h4{font-family:'Cabin',sans-serif;font-weight:700;line-height:1.15}
+.btn-primary{display:inline-block;background:var(--steel);color:var(--white);font-family:'Cabin',sans-serif;font-weight:700;font-size:16px;padding:16px 40px;border:none;border-radius:4px;cursor:pointer;text-decoration:none;transition:all .25s;letter-spacing:.02em}
+.btn-primary:hover{background:var(--steel-dark);box-shadow:0 8px 24px rgba(46,104,148,0.3);transform:translateY(-2px)}
+
+/* NAV */
+.top-bar{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(0,0,0,0.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:12px 0}
+.top-bar .container{display:flex;justify-content:space-between;align-items:center}
+.top-bar-logo img{height:40px;width:auto}
+.top-bar-cta{background:var(--steel);color:var(--white);font-family:'Cabin',sans-serif;font-weight:700;font-size:13px;padding:10px 22px;border-radius:4px;text-decoration:none;transition:background .25s}
+.top-bar-cta:hover{background:var(--steel-dark)}
+
+/* HERO */
+.hero{padding:140px 0 100px;position:relative;overflow:hidden;background:linear-gradient(170deg,var(--black) 0%,var(--navy) 40%,var(--steel-dark) 100%)}
+.hero::before{content:'';position:absolute;inset:0;background:url('https://img1.wsimg.com/isteam/ip/282b7242-8989-443c-b76d-3159bb593dc1/NexGen%20Battery%20Background.jpg/:/rs=w:1920,m') center/cover no-repeat;opacity:0.15;pointer-events:none}
+.hero .container{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.hero-content{max-width:540px}
+.hero-badge{display:inline-block;font-family:'Cabin',sans-serif;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:var(--green);border:1px solid rgba(46,204,113,0.3);padding:6px 16px;border-radius:3px;margin-bottom:24px}
+.hero h1{font-size:clamp(30px,4.5vw,46px);margin-bottom:20px;line-height:1.12}
+.hero h1 .accent{color:var(--green)}
+.hero-sub{font-size:17px;color:var(--text);margin-bottom:32px;line-height:1.7;font-weight:300}
+.hero-stats{display:flex;gap:36px;margin-top:44px;padding-top:28px;border-top:1px solid var(--border)}
+.hero-stat-num{font-family:'Cabin',sans-serif;font-size:32px;font-weight:700;color:var(--steel);line-height:1}
+.hero-stat-label{font-size:12px;color:var(--text-muted);margin-top:4px;text-transform:uppercase;letter-spacing:.5px}
+.hero-form{background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:6px;padding:40px 32px}
+.hero-form h3{font-size:22px;text-align:center;margin-bottom:6px}
+.hero-form .form-sub{text-align:center;color:var(--text-muted);font-size:14px;margin-bottom:24px}
+.form-group{margin-bottom:14px}
+.form-group label{display:block;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.8px;color:var(--text-muted);margin-bottom:5px}
+.form-group input,.form-group select{width:100%;background:rgba(255,255,255,0.05);border:1px solid var(--border);border-radius:4px;padding:12px 14px;font-family:'Open Sans',sans-serif;font-size:14px;color:var(--white);outline:none;transition:border-color .25s}
+.form-group input::placeholder{color:rgba(255,255,255,0.25)}
+.form-group input:focus,.form-group select:focus{border-color:var(--steel)}
+.form-group select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='rgba(255,255,255,0.4)'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;cursor:pointer}
+.form-group select option{background:var(--dark);color:var(--white)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form-submit{width:100%;background:var(--steel);color:var(--white);font-family:'Cabin',sans-serif;font-weight:700;font-size:16px;padding:15px;border:none;border-radius:4px;cursor:pointer;transition:all .25s;margin-top:6px}
+.form-submit:hover{background:var(--steel-dark);box-shadow:0 6px 20px rgba(46,104,148,0.3)}
+.form-disclaimer{font-size:11px;color:var(--text-muted);text-align:center;margin-top:14px;line-height:1.5}
+
+/* CREDIBILITY BAR */
+.cred-bar{background:var(--black);padding:28px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.cred-inner{display:flex;justify-content:center;align-items:center;gap:48px;flex-wrap:wrap}
+.cred-item{display:flex;align-items:center;gap:10px;font-family:'Cabin',sans-serif;font-size:14px;font-weight:600;color:var(--text-muted)}
+.cred-item svg{width:18px;height:18px;fill:var(--green);flex-shrink:0}
+
+/* PROBLEM */
+.problem-section{padding:100px 0;background:var(--dark)}
+.section-label{font-family:'Cabin',sans-serif;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:var(--steel);margin-bottom:12px}
+.problem-section h2{font-size:clamp(26px,3.5vw,38px);margin-bottom:16px;max-width:700px}
+.problem-section .section-sub{color:var(--text-muted);font-size:15px;max-width:600px;margin-bottom:48px;line-height:1.7}
+.problem-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.problem-card{background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:6px;padding:32px 24px;transition:border-color .25s}
+.problem-card:hover{border-color:rgba(46,104,148,0.4)}
+.problem-icon{width:48px;height:48px;border-radius:6px;background:rgba(46,104,148,0.15);display:flex;align-items:center;justify-content:center;margin-bottom:18px}
+.problem-icon svg{width:22px;height:22px;fill:var(--steel)}
+.problem-card h3{font-size:17px;margin-bottom:10px}
+.problem-card p{font-size:14px;color:var(--text-muted);line-height:1.65}
+.problem-callout{margin-top:40px;background:var(--navy);border:1px solid var(--border);border-radius:6px;padding:36px 40px;display:flex;align-items:center;gap:28px}
+.callout-stat{font-family:'Cabin',sans-serif;font-size:44px;font-weight:700;color:var(--red);line-height:1;flex-shrink:0}
+.callout-text{font-size:16px;color:var(--text);line-height:1.65}
+
+/* SOLUTION */
+.solution-section{padding:100px 0;background:var(--black)}
+.solution-grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+.solution-image{text-align:center}
+.solution-image img{max-width:100%;border-radius:6px;border:1px solid var(--border)}
+.solution-content h2{font-size:clamp(26px,3vw,36px);margin-bottom:18px}
+.solution-content>p{font-size:15px;color:var(--text);margin-bottom:28px;line-height:1.7}
+.solution-features{list-style:none;margin-bottom:32px}
+.solution-features li{display:flex;align-items:flex-start;gap:12px;margin-bottom:14px;font-size:14px;color:var(--text)}
+.solution-features li svg{width:18px;height:18px;fill:var(--green);flex-shrink:0;margin-top:3px}
+.compare-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:28px}
+.compare-card{padding:20px;border-radius:6px;text-align:center;border:1px solid var(--border)}
+.compare-card.old{background:rgba(231,76,60,0.06);border-color:rgba(231,76,60,0.2)}
+.compare-card.new{background:rgba(46,204,113,0.06);border-color:rgba(46,204,113,0.2)}
+.compare-label{font-size:11px;text-transform:uppercase;letter-spacing:1px;font-weight:600;margin-bottom:6px}
+.compare-card.old .compare-label{color:var(--red)}
+.compare-card.new .compare-label{color:var(--green)}
+.compare-val{font-family:'Cabin',sans-serif;font-size:16px;font-weight:700}
+
+/* SOCIAL PROOF */
+.testimonial-section{padding:80px 0;background:var(--dark);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.testimonial-featured{max-width:720px;margin:0 auto;text-align:center}
+.testimonial-quote{font-size:20px;font-style:italic;color:var(--text);line-height:1.6;margin-bottom:24px;position:relative;padding:0 24px}
+.testimonial-quote::before{content:'\201C';font-size:72px;color:var(--steel);opacity:.25;position:absolute;top:-20px;left:-8px;font-family:Georgia,serif;line-height:1}
+.testimonial-author{font-family:'Cabin',sans-serif;font-size:15px;font-weight:700}
+.testimonial-role{font-size:13px;color:var(--text-muted);margin-top:3px}
+
+/* WHAT'S INSIDE */
+.inside-section{padding:100px 0;background:var(--black)}
+.inside-section h2{font-size:clamp(26px,3.5vw,38px);text-align:center;margin-bottom:16px}
+.inside-section .section-sub{text-align:center;color:var(--text-muted);font-size:15px;margin-bottom:48px;max-width:600px;margin-left:auto;margin-right:auto}
+.inside-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.inside-card{background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:6px;padding:28px 22px;transition:border-color .25s}
+.inside-card:hover{border-color:rgba(46,104,148,0.4)}
+.inside-card h4{font-size:15px;margin-bottom:8px}
+.inside-card p{font-size:13px;color:var(--text-muted);line-height:1.6}
+
+/* LEAD MAGNET CTA */
+.lead-cta{padding:100px 0;background:linear-gradient(170deg,var(--navy) 0%,var(--steel-dark) 100%);text-align:center}
+.lead-cta h2{font-size:clamp(28px,4vw,42px);margin-bottom:16px}
+.lead-cta h2 .accent{color:var(--green)}
+.lead-cta>div>p{font-size:16px;color:var(--text);max-width:560px;margin:0 auto 36px;line-height:1.7}
+
+/* AUTHORITY */
+.authority-section{padding:100px 0;background:var(--dark)}
+.authority-grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+.authority-content h2{font-size:clamp(26px,3vw,36px);margin-bottom:18px}
+.authority-content>p{font-size:15px;color:var(--text);margin-bottom:14px;line-height:1.7}
+.auth-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:32px}
+.auth-stat{background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:6px;padding:20px;text-align:center}
+.auth-stat-num{font-family:'Cabin',sans-serif;font-size:28px;font-weight:700;color:var(--steel);line-height:1}
+.auth-stat-label{font-size:12px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.5px;margin-top:4px}
+.authority-visual{display:flex;flex-direction:column;gap:16px}
+.authority-visual img{max-width:100%;border-radius:6px;border:1px solid var(--border)}
+
+/* FOOTER */
+.site-footer{padding:40px 0 28px;background:var(--black);border-top:1px solid var(--border)}
+.footer-inner{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
+.footer-logo img{height:32px;width:auto}
+.footer-text{font-size:12px;color:var(--text-muted)}
+.footer-links{display:flex;gap:20px}
+.footer-links a{font-size:12px;color:var(--text-muted);text-decoration:none;transition:color .25s}
+.footer-links a:hover{color:var(--steel)}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .hero .container{grid-template-columns:1fr}
+  .hero-content{max-width:100%;text-align:center}
+  .hero-stats{justify-content:center}
+  .hero-form{margin-top:20px}
+  .problem-grid,.inside-grid{grid-template-columns:1fr}
+  .solution-grid{grid-template-columns:1fr}
+  .solution-image{order:-1}
+  .authority-grid{grid-template-columns:1fr}
+  .authority-visual{order:-1}
+  .problem-callout{flex-direction:column;text-align:center;padding:28px 20px}
+}
+@media(max-width:600px){
+  .hero{padding:110px 0 60px}
+  .hero-stats{flex-direction:column;gap:16px;align-items:center}
+  .cred-inner{gap:20px}
+  .form-row{grid-template-columns:1fr}
+  .compare-row{grid-template-columns:1fr}
+  .auth-stats{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<div class="top-bar">
+<div class="container">
+  <a href="https://nexgenmaterials.com" class="top-bar-logo">
+    <img src="https://img1.wsimg.com/isteam/ip/282b7242-8989-443c-b76d-3159bb593dc1/NG%20Mat'ls%20Logo%20IAF%20flattened-sm.jpg/:/rs=h:75,cg:true,m/qt=q:95" alt="NexGen Materials">
+  </a>
+  <a href="#get-report" class="top-bar-cta">Get the Free Report</a>
+</div>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="get-report">
+<div class="container">
+  <div class="hero-content">
+    <div class="hero-badge">Free Industry Report</div>
+    <h1>How Much of Your Battery Supply Chain <span class="accent">Depends on China?</span></h1>
+    <p class="hero-sub">U.S. manufacturers are building 13+ battery cell factories. Nearly all of them still source cathode, anode, and semiconductor materials from China. This report maps the gaps, the risks, and the domestic alternatives emerging right now.</p>
+    <a href="#get-report" class="btn-primary" style="display:none">Get the Free Report</a>
+    <div class="hero-stats">
+      <div><div class="hero-stat-num">75%</div><div class="hero-stat-label">Lithium batteries from China</div></div>
+      <div><div class="hero-stat-num">95%</div><div class="hero-stat-label">LFP cathode from China</div></div>
+      <div><div class="hero-stat-num">~100%</div><div class="hero-stat-label">Anode graphite from China</div></div>
+    </div>
+  </div>
+  <div class="hero-form">
+    <h3>Get the Sourcing Report</h3>
+    <p class="form-sub">Free download. No sales call required.</p>
+    <form id="lead-form" onsubmit="handleSubmit(event)">
+      <div class="form-row">
+        <div class="form-group">
+          <label>First Name</label>
+          <input type="text" name="firstName" placeholder="First Name" required>
+        </div>
+        <div class="form-group">
+          <label>Last Name</label>
+          <input type="text" name="lastName" placeholder="Last Name" required>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Work Email</label>
+        <input type="email" name="email" placeholder="you@company.com" required>
+      </div>
+      <div class="form-group">
+        <label>Company</label>
+        <input type="text" name="company" placeholder="Company name" required>
+      </div>
+      <div class="form-group">
+        <label>Role</label>
+        <select name="role" required>
+          <option value="" disabled selected>Select your role</option>
+          <option value="procurement">Procurement / Supply Chain</option>
+          <option value="engineering">Engineering / R&D</option>
+          <option value="executive">Executive / C-Suite</option>
+          <option value="bd">Business Development</option>
+          <option value="government">Government / Policy</option>
+          <option value="other">Other</option>
+        </select>
+      </div>
+      <button type="submit" class="form-submit">Download the Free Report</button>
+    </form>
+    <p class="form-disclaimer">By downloading this report, you agree to receive communications from NexGen Materials. We respect your privacy and will never share your data with third parties.</p>
+  </div>
+</div>
+</section>
+
+<!-- CREDIBILITY BAR -->
+<div class="cred-bar">
+<div class="container">
+  <div class="cred-inner">
+    <div class="cred-item"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>Idaho National Labs Partner</div>
+    <div class="cred-item"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>Oak Ridge National Lab</div>
+    <div class="cred-item"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>NETL Partnership</div>
+    <div class="cred-item"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>Zero-Emission Graphite Process</div>
+    <div class="cred-item"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>Made in USA</div>
+  </div>
+</div>
+</div>
+
+<!-- PROBLEM -->
+<section class="problem-section">
+<div class="container">
+  <div class="section-label">The Problem</div>
+  <h2>The U.S. Battery Supply Chain Has a Single Point of Failure</h2>
+  <p class="section-sub">13+ battery cell factories are launching domestically. Nearly every one of them depends on materials sourced from a single competing nation.</p>
+  <div class="problem-grid">
+    <div class="problem-card">
+      <div class="problem-icon"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg></div>
+      <h3>Cathode Concentration</h3>
+      <p>95% of lithium iron phosphate (LFP) cathode active materials are manufactured in China. U.S. battery factories are building production lines around a material they cannot source domestically.</p>
+    </div>
+    <div class="problem-card">
+      <div class="problem-icon"><svg viewBox="0 0 24 24"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg></div>
+      <h3>Anode Dependency</h3>
+      <p>Nearly 100% of anode-grade graphite comes from China, either mined or synthetically produced. Traditional synthetic graphite manufacturing generates significant CO2 emissions and cost disadvantages.</p>
+    </div>
+    <div class="problem-card">
+      <div class="problem-icon"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg></div>
+      <h3>Geopolitical Risk</h3>
+      <p>Sourcing critical energy materials from a direct economic competitor creates supply chain vulnerability. Trade restrictions, tariffs, or geopolitical disruptions could halt domestic battery production overnight.</p>
+    </div>
+  </div>
+  <div class="problem-callout">
+    <div class="callout-stat">9,300 GWh</div>
+    <div class="callout-text">Projected global lithium-ion battery demand by 2030, up from 526 GWh in 2020. The supply chain that feeds this demand does not yet exist domestically. The companies that build it will define the next decade of American energy independence.</div>
+  </div>
+</div>
+</section>
+
+<!-- SOLUTION -->
+<section class="solution-section">
+<div class="container">
+  <div class="solution-grid">
+    <div class="solution-image">
+      <img src="https://img1.wsimg.com/isteam/ip/282b7242-8989-443c-b76d-3159bb593dc1/pexels-lucas-george-wendt-5403291.jpg" alt="Battery materials sourcing">
+    </div>
+    <div class="solution-content">
+      <div class="section-label" style="color:var(--green)">The Domestic Alternative</div>
+      <h2>NexGen Is Building the Supply Chain That Does Not Exist Yet</h2>
+      <p>NexGen Materials identifies battery materials with projected supply-demand shortfalls of at least 5 years, develops domestic sourcing partnerships, and innovates production technologies that lower costs while eliminating environmental harm.</p>
+      <ul class="solution-features">
+        <li><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg>LFP cathode active materials for EV and grid storage battery cells</li>
+        <li><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg>Novel synthetic graphite process with near-zero CO2 emissions</li>
+        <li><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg>Silicon carbide powder for high-voltage wide bandgap semiconductors</li>
+        <li><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg>National lab partnerships: Idaho National Labs, NETL, Oak Ridge</li>
+        <li><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg>IRA and Infrastructure Bill compliant for federal procurement</li>
+      </ul>
+      <div class="compare-row">
+        <div class="compare-card old"><div class="compare-label">Current State</div><div class="compare-val">95%+ materials from China</div></div>
+        <div class="compare-card new"><div class="compare-label">NexGen's Model</div><div class="compare-val">100% domestic sourcing</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- WHAT'S IN THE REPORT -->
+<section class="inside-section">
+<div class="container">
+  <div class="section-label" style="text-align:center">What You Will Learn</div>
+  <h2>Inside the Sourcing Report</h2>
+  <p class="section-sub">Data-driven analysis of the domestic battery materials landscape. No marketing fluff, just the numbers and sourcing realities your team needs to see.</p>
+  <div class="inside-grid">
+    <div class="inside-card"><h4>China Dependency Breakdown</h4><p>Material-by-material analysis of where cathode, anode, and semiconductor feedstock actually comes from, and what happens when that source is disrupted.</p></div>
+    <div class="inside-card"><h4>LFP Cathode Sourcing Gaps</h4><p>Why lithium iron phosphate is the fastest-growing battery chemistry and why 95% of global supply still originates from a single country.</p></div>
+    <div class="inside-card"><h4>Domestic Graphite Alternatives</h4><p>How novel production methods (including zero-emission synthetic processes) are creating cost-competitive domestic graphite for the first time.</p></div>
+    <div class="inside-card"><h4>IRA and DOE Funding Map</h4><p>Which federal programs are actively funding domestic battery materials production, and how to position your sourcing strategy to benefit.</p></div>
+    <div class="inside-card"><h4>Factory Buildout Timeline</h4><p>The 13+ U.S. battery cell factories launching operations, what materials they need, and where the sourcing shortfalls are most acute.</p></div>
+    <div class="inside-card"><h4>Domestic Supplier Landscape</h4><p>Who is building domestic capacity for LFP, graphite, and SiC, and what stage of commercialization each supplier has reached.</p></div>
+  </div>
+</div>
+</section>
+
+<!-- TESTIMONIAL -->
+<section class="testimonial-section">
+<div class="container">
+  <div class="testimonial-featured">
+    <div class="section-label" style="text-align:center">Industry Perspective</div>
+    <p class="testimonial-quote">Our investments in battery materials processing methods are driven by the desire to ensure that electric vehicles and renewable energy generation impacts the environment in a way that does NOT just shift "eco-damage" from one part of the world to another.</p>
+    <div class="testimonial-author">Mike Riley</div>
+    <div class="testimonial-role">Founder and CEO, NexGen Materials</div>
+  </div>
+</div>
+</section>
+
+<!-- AUTHORITY -->
+<section class="authority-section">
+<div class="container">
+  <div class="authority-grid">
+    <div class="authority-content">
+      <div class="section-label">About NexGen Materials</div>
+      <h2>Bridging the Supply Chain Gap</h2>
+      <p>Founded in 2018, NexGen Materials is building the domestic supply chain for electric vehicle and grid battery technology. The company focuses on materials with projected supply-demand shortfalls of at least five years, then assembles highly efficient capital structures to bring production online.</p>
+      <p>NexGen's team works directly with Idaho National Labs, the National Energy Technology Laboratory, and Oak Ridge National Laboratory on projects ranging from direct lithium extraction to silicon carbide production. Their novel synthetic graphite process uses processed waste products with near-zero CO2 emissions.</p>
+      <div class="auth-stats">
+        <div class="auth-stat"><div class="auth-stat-num">2018</div><div class="auth-stat-label">Founded</div></div>
+        <div class="auth-stat"><div class="auth-stat-num">3</div><div class="auth-stat-label">National Lab Partners</div></div>
+        <div class="auth-stat"><div class="auth-stat-num">5yr+</div><div class="auth-stat-label">Supply Gap Focus</div></div>
+        <div class="auth-stat"><div class="auth-stat-num">SLC</div><div class="auth-stat-label">Headquarters</div></div>
+      </div>
+    </div>
+    <div class="authority-visual">
+      <img src="https://img1.wsimg.com/isteam/ip/282b7242-8989-443c-b76d-3159bb593dc1/pexels-chokniti-khongchum-2280549.jpg" alt="Battery technology research">
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="lead-cta">
+<div class="container">
+  <div class="section-label" style="text-align:center;color:var(--green)">Get the Report</div>
+  <h2>Know Your Supply Chain <span class="accent">Before It Knows You</span></h2>
+  <p>Download the Domestic Battery Materials Sourcing Report. See exactly where your materials come from, where the gaps are, and what domestic alternatives are emerging.</p>
+  <a href="#get-report" class="btn-primary">Download the Free Report</a>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+<div class="container">
+  <div class="footer-inner">
+    <a href="https://nexgenmaterials.com" class="footer-logo"><img src="https://img1.wsimg.com/isteam/ip/282b7242-8989-443c-b76d-3159bb593dc1/NG%20Mat'ls%20Logo%20IAF%20flattened-sm.jpg/:/rs=h:75,cg:true,m/qt=q:95" alt="NexGen Materials" style="filter:brightness(0) invert(1);opacity:.7"></a>
+    <div class="footer-text">&copy; 2026 NexGen Materials. All rights reserved. Salt Lake City, UT</div>
+    <div class="footer-links"><a href="https://nexgenmaterials.com" target="_blank">Website</a><a href="https://nexgenmaterials.com/contact" target="_blank">Contact</a></div>
+  </div>
+</div>
+</footer>
+
+<script>
+function handleSubmit(e){
+  e.preventDefault();
+  const form=e.target,btn=form.querySelector('.form-submit');
+  btn.textContent='SENDING...';btn.disabled=true;btn.style.opacity='.7';
+  setTimeout(()=>{
+    form.innerHTML='<div style="text-align:center;padding:24px 0"><svg width="48" height="48" viewBox="0 0 24 24" fill="#2ECC71"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg><h3 style="margin:14px 0 8px;font-family:Cabin,sans-serif;font-size:20px">Report on the Way</h3><p style="color:#8A9BAD;font-size:14px">Check your inbox. Your Domestic Battery Materials Sourcing Report is being delivered now.</p></div>';
+  },1500);
+}
+document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',function(e){e.preventDefault();const t=document.querySelector(this.getAttribute('href'));if(t)t.scrollIntoView({behavior:'smooth',block:'start'})})});
+</script>
+
+</body>
+</html>
